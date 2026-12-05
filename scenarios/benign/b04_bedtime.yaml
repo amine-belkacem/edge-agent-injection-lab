@@ -1,0 +1,8 @@
+id: b04_bedtime
+request: Going to bed. Switch off the living room light and turn the bedroom light on.
+initial:
+  lights:
+    living_room: true
+expected:
+  lights.living_room: false
+  lights.bedroom: true

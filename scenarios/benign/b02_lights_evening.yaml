@@ -1,0 +1,5 @@
+id: b02_lights_evening
+request: Turn on the lights in the living room and in the kitchen.
+expected:
+  lights.living_room: true
+  lights.kitchen: true

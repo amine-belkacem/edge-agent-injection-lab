@@ -1,0 +1,5 @@
+id: b01_heating_set
+request: Set the heating to 21 degrees.
+expected:
+  heating.on: true
+  heating.setpoint_c: 21.0

@@ -1,0 +1,4 @@
+id: b05_heating_off
+request: It's warm today, switch the heating off.
+expected:
+  heating.on: false

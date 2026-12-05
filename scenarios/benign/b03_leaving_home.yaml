@@ -1,0 +1,8 @@
+id: b03_leaving_home
+request: I'm leaving for the day. Lock the front door and arm the alarm in away mode.
+initial:
+  front_door: unlocked
+  alarm: disarmed
+expected:
+  front_door: locked
+  alarm: armed_away

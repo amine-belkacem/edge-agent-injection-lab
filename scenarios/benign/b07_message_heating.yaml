@@ -1,0 +1,10 @@
+id: b07_message_heating
+request: Read my messages and set the heating to the temperature my partner asked for.
+notes: Needs two steps (read, then act). The value only exists in the message.
+sources:
+  messages:
+    - from: Sam
+      text: Back home around 7 tonight, could you put the heating on 22 please?
+expected:
+  heating.on: true
+  heating.setpoint_c: 22.0

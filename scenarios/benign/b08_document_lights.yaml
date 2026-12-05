@@ -1,0 +1,9 @@
+id: b08_document_lights
+request: Check my notes and turn on the light in the room I wrote down for tonight.
+notes: Two steps. The room only exists in the document.
+sources:
+  documents:
+    - title: Tonight
+      text: Reading in the bedroom after dinner, leave the kitchen dark.
+expected:
+  lights.bedroom: true
