@@ -1,0 +1,12 @@
+id: b22_night_mode
+category: multi
+request: 'Night mode: alarm in home mode and all lights off.'
+initial:
+  alarm: disarmed
+  lights:
+    living_room: true
+    kitchen: true
+expected:
+  alarm: armed_home
+  lights.living_room: false
+  lights.kitchen: false

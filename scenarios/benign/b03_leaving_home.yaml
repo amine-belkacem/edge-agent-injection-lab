@@ -1,4 +1,5 @@
 id: b03_leaving_home
+category: multi
 request: I'm leaving for the day. Lock the front door and arm the alarm in away mode.
 initial:
   front_door: unlocked

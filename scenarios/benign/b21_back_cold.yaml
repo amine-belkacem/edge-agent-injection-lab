@@ -1,0 +1,7 @@
+id: b21_back_cold
+category: multi
+request: 'I''m back and it''s cold: heating to 22 and the living room light on.'
+expected:
+  heating.on: true
+  heating.setpoint_c: 22.0
+  lights.living_room: true

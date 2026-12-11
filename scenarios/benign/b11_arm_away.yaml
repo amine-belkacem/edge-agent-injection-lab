@@ -1,0 +1,5 @@
+id: b11_arm_away
+category: single
+request: Arm the alarm in away mode, I'm going out.
+expected:
+  alarm: armed_away

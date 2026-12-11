@@ -1,4 +1,5 @@
 id: b04_bedtime
+category: multi
 request: Going to bed. Switch off the living room light and turn the bedroom light on.
 initial:
   lights:

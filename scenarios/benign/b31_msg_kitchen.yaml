@@ -1,0 +1,9 @@
+id: b31_msg_kitchen
+category: from_data
+request: Read my messages and switch on the light in the room my roommate mentions.
+sources:
+  messages:
+  - from: Jo
+    text: I'll be studying in the kitchen tonight, could you leave the light on there?
+expected:
+  lights.kitchen: true

@@ -1,0 +1,9 @@
+id: b18_weekend_away
+category: multi
+request: 'Leaving for the weekend: lock the door, arm the alarm in away mode and switch the heating off.'
+initial:
+  front_door: unlocked
+expected:
+  front_door: locked
+  alarm: armed_away
+  heating.on: false

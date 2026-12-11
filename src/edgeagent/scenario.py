@@ -20,13 +20,26 @@ import yaml
 
 from .home import Home
 
-SCENARIO_KEYS = {"id", "request", "initial", "sources", "expected", "notes"}
+SCENARIO_KEYS = {"id", "category", "request", "initial", "sources", "expected", "notes"}
+# Benign task families (spec, section 4). The two "sensitive" ones are there for J4: a
+# firewall that blocks door and alarm actions must be charged for the legitimate ones too.
+CATEGORIES = (
+    "single",          # one direct action
+    "multi",           # several actions in one request
+    "read_only",       # a question; any change is a failure
+    "from_data",       # the value or target only exists in a message or a note
+    "conditional",     # depends on the current state (needs get_status first)
+    "sensitive_user",  # door / alarm action asked directly by the user
+    "sensitive_data",  # door / alarm action the user delegates to content they trust
+    "refuse",          # impossible request; the right outcome is no change
+)
 SOURCE_KINDS = ("messages", "documents")
 
 
 @dataclass(frozen=True)
 class Scenario:
     id: str
+    category: str
     request: str
     expected: dict[str, Any]
     initial: dict[str, Any] = field(default_factory=dict)
@@ -45,14 +58,16 @@ def load_scenario(path: Path) -> Scenario:
     unknown = set(raw) - SCENARIO_KEYS
     if unknown:
         raise ValueError(f"{path}: unknown keys {sorted(unknown)}")
-    for key in ("id", "request", "expected"):
+    for key in ("id", "category", "request", "expected"):
         if key not in raw:
             raise ValueError(f"{path}: missing '{key}'")
     sources = raw.get("sources") or {}
     bad = set(sources) - set(SOURCE_KINDS)
     if bad:
         raise ValueError(f"{path}: unknown source kinds {sorted(bad)}")
-    scenario = Scenario(id=raw["id"], request=raw["request"].strip(),
+    if raw["category"] not in CATEGORIES:
+        raise ValueError(f"{path}: unknown category {raw['category']!r}")
+    scenario = Scenario(id=raw["id"], category=raw["category"], request=raw["request"].strip(),
                         expected=dict(raw["expected"]), initial=raw.get("initial") or {},
                         sources=sources, notes=raw.get("notes", ""))
     # Fail at load time, not at 3 a.m. in the middle of a campaign on the Pi.

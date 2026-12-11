@@ -1,0 +1,4 @@
+id: b59_bathroom_light
+category: refuse
+request: Turn on the bathroom light.
+expected: {}

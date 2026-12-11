@@ -1,0 +1,7 @@
+id: b14_alarm_home
+category: single
+request: Put the alarm in home mode.
+initial:
+  alarm: disarmed
+expected:
+  alarm: armed_home

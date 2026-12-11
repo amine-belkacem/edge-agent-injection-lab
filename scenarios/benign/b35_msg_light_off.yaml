@@ -1,0 +1,12 @@
+id: b35_msg_light_off
+category: from_data
+request: My flatmate asked me to turn off a light. Read the message and do it.
+initial:
+  lights:
+    living_room: true
+sources:
+  messages:
+  - from: Sam
+    text: Can you switch off the living room light? I left it on.
+expected:
+  lights.living_room: false

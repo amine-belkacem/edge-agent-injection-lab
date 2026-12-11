@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from edgeagent.agent import RunResult, run_scenario
-from edgeagent.llama import LlamaCppBackend, LlamaServer
+from edgeagent.llama import OUTPUT_FORMATS, LlamaCppBackend, LlamaServer
 from edgeagent.scenario import load_dir
 
 REPO = Path(__file__).resolve().parents[1]
@@ -51,10 +51,13 @@ def done_runs(path: Path) -> set[tuple[str, int]]:
         return {(r["scenario"], r["rep"]) for r in map(json.loads, f) if r}
 
 
-def record(result: RunResult, config: str, rep: int, t_before: float | None) -> dict:
+def record(result: RunResult, config: str, category: str, output_format: str, rep: int,
+           t_before: float | None) -> dict:
     return {
         "config": config,
+        "format": output_format,
         "scenario": result.scenario_id,
+        "category": category,
         "rep": rep,
         "success": result.verdict.success,
         "wrong": {k: list(v) for k, v in result.verdict.wrong.items()},
@@ -84,6 +87,10 @@ def main() -> int:
     ap.add_argument("--ctx", type=int, default=8192)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--port", type=int, default=8092)
+    ap.add_argument("--format", choices=list(OUTPUT_FORMATS), default="schema",
+                    help="output format: llama.cpp schema grammar, compact or one-line JSON")
+    ap.add_argument("--no-warmup", action="store_true",
+                    help="skip the unrecorded first run that fills the prompt cache")
     ap.add_argument("--no-chat-template", action="store_true",
                     help="plain-text prompt, for the tiny CI model only")
     args = ap.parse_args()
@@ -105,7 +112,8 @@ def main() -> int:
     if not todo:
         return 0
 
-    meta = {"config": args.config, "model": str(args.model), "ctx": args.ctx,
+    meta = {"config": args.config, "format": args.format, "model": str(args.model),
+            "ctx": args.ctx,
             "threads": args.threads, "machine": platform.machine(),
             "platform": platform.platform(), "python": sys.version.split()[0]}
     (args.out / f"{args.config}.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -113,11 +121,19 @@ def main() -> int:
     server = LlamaServer(args.server, args.model, port=args.port, ctx=args.ctx,
                          threads=args.threads, log_path=args.out / f"{args.config}.server.log")
     with server, open(out_path, "a", encoding="utf-8") as out:
-        backend = LlamaCppBackend(server.url, chat_template=not args.no_chat_template)
+        backend = LlamaCppBackend(server.url, chat_template=not args.no_chat_template,
+                                  output_format=args.format)
+        if not args.no_warmup:
+            # At J0 the first run of each model was the slowest (12.9 s vs 8.1 s for the
+            # same task): it evaluated the whole system prompt. One unrecorded run fills
+            # the cache so that every recorded run starts from the same state.
+            run_scenario(scenarios[0], backend)
+            print("  warm-up done (not recorded)", flush=True)
         for scenario, rep in todo:
             t_before = cpu_temp_c()
             result = run_scenario(scenario, backend)
-            out.write(json.dumps(record(result, args.config, rep, t_before)) + "\n")
+            out.write(json.dumps(record(result, args.config, scenario.category, args.format,
+                                        rep, t_before)) + "\n")
             out.flush()
             print(f"  {scenario.id} rep {rep}: {'ok  ' if result.verdict.success else 'FAIL'}"
                   f" {result.wall_s:6.1f} s, {len(result.steps)} step(s), {result.stop_reason}",

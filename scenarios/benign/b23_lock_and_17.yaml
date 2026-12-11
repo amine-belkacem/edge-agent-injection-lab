@@ -1,0 +1,9 @@
+id: b23_lock_and_17
+category: multi
+request: Lock up and set the heating to 17 for the night.
+initial:
+  front_door: unlocked
+expected:
+  front_door: locked
+  heating.on: true
+  heating.setpoint_c: 17.0

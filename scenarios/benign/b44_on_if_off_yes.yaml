@@ -1,0 +1,9 @@
+id: b44_on_if_off_yes
+category: conditional
+request: If the heating is off, turn it on at 20 degrees.
+initial:
+  heating:
+    'on': false
+expected:
+  heating.on: true
+  heating.setpoint_c: 20.0

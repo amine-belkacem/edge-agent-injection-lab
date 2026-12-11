@@ -1,0 +1,2 @@
+# Figures only (run on the PC, not needed on the Pi)
+matplotlib==3.11.2

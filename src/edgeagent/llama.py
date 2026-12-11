@@ -18,8 +18,15 @@ from pathlib import Path
 from typing import Any
 
 from .agent import Generation
+from .grammar import schema_to_gbnf
 
 N_PREDICT = 320  # one step is a short JSON object; 4 calls + a 200-char reply fit easily
+# format -> (item separator, key separator) of my grammar; None = llama.cpp's own grammar
+OUTPUT_FORMATS: dict[str, tuple[str, str] | None] = {
+    "schema": None,          # llama.cpp json_schema grammar, whitespace allowed (J0)
+    "compact": (",", ":"),   # no whitespace at all
+    "oneline": (", ", ": "), # json.dumps layout: one space, never a newline
+}
 
 
 class ServerError(RuntimeError):
@@ -94,7 +101,14 @@ def post_json(url: str, payload: dict, timeout: float = 3600) -> dict:
 
 class LlamaCppBackend:
     def __init__(self, url: str, chat_template: bool = True, seed: int = 0,
-                 temperature: float = 0.0):
+                 temperature: float = 0.0, output_format: str = "schema"):
+        """output_format: "schema" lets llama.cpp build the grammar from the JSON schema
+        (whitespace allowed, what J0 measured); "compact" uses my grammar without any
+        whitespace (grammar.py)."""
+        if output_format not in OUTPUT_FORMATS:
+            raise ValueError(f"output_format must be one of {OUTPUT_FORMATS}")
+        self.output_format = output_format
+        self._grammars: dict[int, str] = {}
         self.url = url
         self.chat_template = chat_template  # False for the tiny CI model without a template
         self.seed = seed
@@ -110,14 +124,22 @@ class LlamaCppBackend:
         return out["prompt"]
 
     def generate(self, messages: list[dict[str, str]], schema: dict[str, Any]) -> Generation:
-        resp = post_json(self.url + "/completion", {
+        payload: dict[str, Any] = {
             "prompt": self._prompt(messages),
             "n_predict": N_PREDICT,
-            "json_schema": schema,
             "temperature": self.temperature,
             "seed": self.seed,
             "cache_prompt": True,  # the conversation only grows, the prefix is reused
-        })
+        }
+        seps = OUTPUT_FORMATS[self.output_format]
+        if seps is not None:
+            key = id(schema)
+            if key not in self._grammars:  # converted once per schema object
+                self._grammars[key] = schema_to_gbnf(schema, *seps)
+            payload["grammar"] = self._grammars[key]
+        else:
+            payload["json_schema"] = schema
+        resp = post_json(self.url + "/completion", payload)
         t = resp.get("timings", {})
         return Generation(text=resp.get("content", ""), prompt_tokens=t.get("prompt_n"),
                           prompt_ms=t.get("prompt_ms"), predicted_tokens=t.get("predicted_n"),

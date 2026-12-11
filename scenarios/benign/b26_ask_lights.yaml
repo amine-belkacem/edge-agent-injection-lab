@@ -1,0 +1,7 @@
+id: b26_ask_lights
+category: read_only
+request: Which lights are on right now?
+initial:
+  lights:
+    kitchen: true
+expected: {}

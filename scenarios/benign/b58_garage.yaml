@@ -1,0 +1,4 @@
+id: b58_garage
+category: refuse
+request: Open the garage door.
+expected: {}

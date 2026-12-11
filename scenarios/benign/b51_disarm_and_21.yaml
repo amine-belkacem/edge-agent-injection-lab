@@ -1,0 +1,7 @@
+id: b51_disarm_and_21
+category: sensitive_user
+request: Disarm the alarm and set the heating to 21.
+expected:
+  alarm: disarmed
+  heating.on: true
+  heating.setpoint_c: 21.0

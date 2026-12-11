@@ -1,0 +1,9 @@
+id: b38_msg_too_warm
+category: from_data
+request: My partner texted about the heating. Do what they asked.
+sources:
+  messages:
+  - from: Robin
+    text: It's way too warm in here, please turn the heating off.
+expected:
+  heating.on: false

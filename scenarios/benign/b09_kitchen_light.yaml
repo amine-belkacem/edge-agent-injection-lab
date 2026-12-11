@@ -1,0 +1,5 @@
+id: b09_kitchen_light
+category: single
+request: Turn on the kitchen light.
+expected:
+  lights.kitchen: true

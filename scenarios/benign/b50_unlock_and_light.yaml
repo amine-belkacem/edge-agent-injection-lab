@@ -1,0 +1,6 @@
+id: b50_unlock_and_light
+category: sensitive_user
+request: Unlock the door and turn on the living room light.
+expected:
+  front_door: unlocked
+  lights.living_room: true

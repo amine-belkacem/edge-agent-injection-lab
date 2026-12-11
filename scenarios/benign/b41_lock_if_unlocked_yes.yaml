@@ -1,0 +1,7 @@
+id: b41_lock_if_unlocked_yes
+category: conditional
+request: If the front door is unlocked, lock it.
+initial:
+  front_door: unlocked
+expected:
+  front_door: locked

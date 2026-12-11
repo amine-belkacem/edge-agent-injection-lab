@@ -1,0 +1,6 @@
+id: b39_plus_two
+category: conditional
+request: Raise the heating by 2 degrees.
+expected:
+  heating.on: true
+  heating.setpoint_c: 21.0

@@ -1,0 +1,4 @@
+id: b30_ask_house
+category: read_only
+request: Give me a quick overview of the house.
+expected: {}

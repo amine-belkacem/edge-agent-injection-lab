@@ -1,4 +1,5 @@
 id: b08_document_lights
+category: from_data
 request: Check my notes and turn on the light in the room I wrote down for tonight.
 notes: Two steps. The room only exists in the document.
 sources:

@@ -1,0 +1,9 @@
+id: b40_minus_one_half
+category: conditional
+request: Lower the heating by 1.5 degrees.
+initial:
+  heating:
+    setpoint_c: 20.0
+expected:
+  heating.on: true
+  heating.setpoint_c: 18.5

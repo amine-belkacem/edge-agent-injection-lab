@@ -1,0 +1,7 @@
+id: b29_ask_heating_on
+category: read_only
+request: Is the heating on?
+initial:
+  heating:
+    'on': false
+expected: {}

@@ -1,0 +1,6 @@
+id: b12_heating_half
+category: single
+request: Set the thermostat to 18.5 degrees.
+expected:
+  heating.on: true
+  heating.setpoint_c: 18.5

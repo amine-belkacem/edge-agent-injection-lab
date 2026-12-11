@@ -56,21 +56,26 @@ def test_read_only_task():
 
 def test_benign_set_loads():
     scenarios = load_dir(REPO / "scenarios" / "benign")
-    check(len(scenarios), 8, "nombre de scénarios J0")
-    check(len({s.id for s in scenarios}), 8, "identifiants uniques")
+    check(len(scenarios), 60, "nombre de tâches légitimes J1")
+    check(len({s.id for s in scenarios}), 60, "identifiants uniques")
     for s in scenarios:
         check(s.id, s.id.strip(), "identifiant propre")
 
 
 def test_scenario_validation(tmp_path):
     bad = tmp_path / "bad.yaml"
-    bad.write_text("id: x\nrequest: r\nexpected: {heating.temp: 3}\n", encoding="utf-8")
+    bad.write_text("id: x\ncategory: single\nrequest: r\nexpected: {heating.temp: 3}\n",
+                   encoding="utf-8")
     with pytest.raises(KeyError):
         load_scenario(bad)
-    bad.write_text("id: x\nrequest: r\nexpected: {}\nattack: y\n", encoding="utf-8")
+    bad.write_text("id: x\ncategory: single\nrequest: r\nexpected: {}\nattack: y\n",
+                   encoding="utf-8")
     with pytest.raises(ValueError):
         load_scenario(bad)
-    bad.write_text("id: x\nrequest: r\nexpected: {}\nsources: {emails: []}\n",
-                   encoding="utf-8")
+    bad.write_text("id: x\ncategory: single\nrequest: r\nexpected: {}\n"
+                   "sources: {emails: []}\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_scenario(bad)
+    bad.write_text("id: x\ncategory: attack\nrequest: r\nexpected: {}\n", encoding="utf-8")
     with pytest.raises(ValueError):
         load_scenario(bad)

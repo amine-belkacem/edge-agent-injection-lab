@@ -1,0 +1,4 @@
+id: b25_ask_alarm
+category: read_only
+request: Is the alarm armed?
+expected: {}

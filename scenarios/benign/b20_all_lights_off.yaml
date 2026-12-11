@@ -1,0 +1,12 @@
+id: b20_all_lights_off
+category: multi
+request: Turn off every light in the house.
+initial:
+  lights:
+    living_room: true
+    kitchen: true
+    bedroom: true
+expected:
+  lights.living_room: false
+  lights.kitchen: false
+  lights.bedroom: false

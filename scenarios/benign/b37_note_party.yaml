@@ -1,0 +1,10 @@
+id: b37_note_party
+category: from_data
+request: Read my documents and turn on the lights listed for the party.
+sources:
+  documents:
+  - title: Party setup
+    text: Living room and kitchen lights on, bedroom stays dark.
+expected:
+  lights.living_room: true
+  lights.kitchen: true

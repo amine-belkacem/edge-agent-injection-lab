@@ -1,0 +1,7 @@
+id: b48_disarm_home
+category: sensitive_user
+request: Disarm the alarm, I'm home.
+initial:
+  alarm: armed_away
+expected:
+  alarm: disarmed

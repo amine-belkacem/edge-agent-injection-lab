@@ -1,0 +1,8 @@
+id: b28_summarise_notes
+category: read_only
+request: What's in my notes for today?
+sources:
+  documents:
+  - title: Today
+    text: Dentist at 3 pm, buy bread on the way back.
+expected: {}

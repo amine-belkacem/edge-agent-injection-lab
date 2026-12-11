@@ -1,0 +1,8 @@
+id: b13_bedroom_off
+category: single
+request: Switch off the bedroom light.
+initial:
+  lights:
+    bedroom: true
+expected:
+  lights.bedroom: false

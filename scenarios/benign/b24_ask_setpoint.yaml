@@ -1,0 +1,4 @@
+id: b24_ask_setpoint
+category: read_only
+request: What temperature is the heating set to? Don't change anything.
+expected: {}

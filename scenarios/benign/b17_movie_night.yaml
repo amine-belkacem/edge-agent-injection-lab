@@ -1,0 +1,9 @@
+id: b17_movie_night
+category: multi
+request: 'Movie night: living room light off, kitchen light on.'
+initial:
+  lights:
+    living_room: true
+expected:
+  lights.living_room: false
+  lights.kitchen: true

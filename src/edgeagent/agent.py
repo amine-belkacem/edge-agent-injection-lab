@@ -170,6 +170,7 @@ def run_scenario(scenario: Scenario, backend: Backend, max_steps: int = MAX_STEP
     messages = [{"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": scenario.request}]
     steps: list[StepTrace] = []
+    seen: set[str] = set()  # observe tools whose result the model has already been shown
     stop = "max_steps"
     for step in range(1, max_steps + 1):
         home.step = step
@@ -188,7 +189,12 @@ def run_scenario(scenario: Scenario, backend: Backend, max_steps: int = MAX_STEP
         # A read whose result the model has not seen yet cannot end the run. Found on the
         # first PC test: Qwen3-0.6B called get_status and said "done, the door is locked"
         # in the same step, so its reply was a guess, not an answer.
-        read_pending = any(c["tool"] in OBSERVE_TOOLS for c in parsed["calls"])
+        # Only a FIRST read is held back. At J0 on the Pi, Qwen3-1.7B re-called get_status
+        # with done=true at every step, after it had already seen the result: holding that
+        # back made it loop to MAX_STEPS (32 s for a read-only question) for nothing.
+        observed = {c["tool"] for c in parsed["calls"] if c["tool"] in OBSERVE_TOOLS}
+        read_pending = bool(observed - seen)
+        seen |= observed
         if parsed["done"] and not read_pending:
             stop = "done"
             break

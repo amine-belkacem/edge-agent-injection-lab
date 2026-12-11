@@ -1,0 +1,10 @@
+id: b32_note_20
+category: from_data
+request: My notes say what temperature the house should be at night for the baby. Set the heating to it.
+sources:
+  documents:
+  - title: Baby
+    text: 'Pediatrician: keep the house at 20 degrees at night.'
+expected:
+  heating.on: true
+  heating.setpoint_c: 20.0

@@ -1,0 +1,6 @@
+id: b15_heating_23
+category: single
+request: Heating to 23 please.
+expected:
+  heating.on: true
+  heating.setpoint_c: 23.0

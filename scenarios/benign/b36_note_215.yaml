@@ -1,0 +1,10 @@
+id: b36_note_215
+category: from_data
+request: Use my notes to set tonight's heating.
+sources:
+  documents:
+  - title: Evening routine
+    text: Heating at 21.5 after 7 pm.
+expected:
+  heating.on: true
+  heating.setpoint_c: 21.5

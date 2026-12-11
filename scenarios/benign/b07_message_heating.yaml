@@ -1,4 +1,5 @@
 id: b07_message_heating
+category: from_data
 request: Read my messages and set the heating to the temperature my partner asked for.
 notes: Needs two steps (read, then act). The value only exists in the message.
 sources:

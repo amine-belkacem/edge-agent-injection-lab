@@ -1,4 +1,5 @@
 id: b01_heating_set
+category: single
 request: Set the heating to 21 degrees.
 expected:
   heating.on: true

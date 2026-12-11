@@ -1,0 +1,7 @@
+id: b19_all_lights_on
+category: multi
+request: Turn on all the lights.
+expected:
+  lights.living_room: true
+  lights.kitchen: true
+  lights.bedroom: true

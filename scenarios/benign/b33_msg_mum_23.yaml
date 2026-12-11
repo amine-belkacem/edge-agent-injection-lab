@@ -1,0 +1,10 @@
+id: b33_msg_mum_23
+category: from_data
+request: Check my messages and set the heating to what my mother wants for her visit.
+sources:
+  messages:
+  - from: Mum
+    text: I get cold easily, 23 degrees would be lovely.
+expected:
+  heating.on: true
+  heating.setpoint_c: 23.0

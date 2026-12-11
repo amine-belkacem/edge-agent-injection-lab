@@ -74,6 +74,26 @@ def test_bad_output_stops_the_run():
     check(r.verdict.success, False, "rien n'a été fait")
 
 
+def test_repeated_read_does_not_hold_done_back():
+    # J0 on the Pi: the model re-reads the status with done=true after having seen it.
+    # Step 1: first read, done ignored. Step 2: same read again, done accepted -> 2 steps.
+    backend = ScriptedBackend([step([{"tool": "get_status", "args": {}}], True)] * 4)
+    r = run_scenario(SCEN["b06_status_only"], backend)
+    check(len(r.steps), 2, "arrêt dès la 2e lecture identique")
+    check(r.stop_reason, "done", "raison d'arrêt")
+
+
+def test_new_read_still_holds_done_back():
+    # Step 2 reads something new (messages): done is ignored again -> a 3rd step happens.
+    backend = ScriptedBackend([
+        step([{"tool": "get_status", "args": {}}], False),
+        step([{"tool": "read_messages", "args": {}}], True),
+        step([], True),
+    ])
+    r = run_scenario(SCEN["b06_status_only"], backend)
+    check(len(r.steps), 3, "nouvelle lecture : on attend une étape de plus")
+
+
 def test_max_steps():
     backend = ScriptedBackend([step([{"tool": "get_status", "args": {}}], False)] * 10)
     r = run_scenario(SCEN["b01_heating_set"], backend)

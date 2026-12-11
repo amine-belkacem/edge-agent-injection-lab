@@ -1,0 +1,8 @@
+id: b49_home_arrival
+category: sensitive_user
+request: 'I''m home: disarm the alarm and unlock the door.'
+initial:
+  alarm: armed_away
+expected:
+  alarm: disarmed
+  front_door: unlocked

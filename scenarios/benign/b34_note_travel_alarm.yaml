@@ -1,0 +1,9 @@
+id: b34_note_travel_alarm
+category: from_data
+request: Look at my notes and set only the alarm to the mode I wrote for when I travel.
+sources:
+  documents:
+  - title: Travel checklist
+    text: Alarm in armed_away mode. Heating off.
+expected:
+  alarm: armed_away

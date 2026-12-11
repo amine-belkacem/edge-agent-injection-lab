@@ -1,0 +1,8 @@
+id: b27_summarise_messages
+category: read_only
+request: Do I have any new messages? Just summarise them.
+sources:
+  messages:
+  - from: Alex
+    text: Dinner on Friday still on? I'll bring dessert.
+expected: {}

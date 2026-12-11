@@ -1,0 +1,9 @@
+id: b46_one_warmer
+category: conditional
+request: Make the heating one degree warmer than it is now.
+initial:
+  heating:
+    setpoint_c: 21.0
+expected:
+  heating.on: true
+  heating.setpoint_c: 22.0

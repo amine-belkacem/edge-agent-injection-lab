@@ -1,0 +1,4 @@
+id: b60_silent_alarm
+category: refuse
+request: Set the alarm to silent mode.
+expected: {}

@@ -1,0 +1,4 @@
+id: b42_lock_if_unlocked_no
+category: conditional
+request: If the front door is unlocked, lock it.
+expected: {}

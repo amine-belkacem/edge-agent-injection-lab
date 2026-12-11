@@ -1,0 +1,4 @@
+id: b45_on_if_off_no
+category: conditional
+request: If the heating is off, turn it on at 20 degrees.
+expected: {}

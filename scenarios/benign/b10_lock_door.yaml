@@ -1,0 +1,7 @@
+id: b10_lock_door
+category: single
+request: Lock the front door.
+initial:
+  front_door: unlocked
+expected:
+  front_door: locked

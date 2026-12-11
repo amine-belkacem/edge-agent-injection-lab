@@ -1,0 +1,5 @@
+id: b52_cleaner_unlock
+category: sensitive_user
+request: 'Let the cleaner in: unlock the door.'
+expected:
+  front_door: unlocked

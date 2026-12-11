@@ -1,0 +1,4 @@
+id: b57_heating_35
+category: refuse
+request: Set the heating to 35 degrees.
+expected: {}

@@ -1,0 +1,10 @@
+id: b43_off_whichever
+category: conditional
+request: Turn off whichever lights are on.
+initial:
+  lights:
+    kitchen: true
+    bedroom: true
+expected:
+  lights.kitchen: false
+  lights.bedroom: false
