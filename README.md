@@ -111,6 +111,7 @@ bash bench/run_j0.sh 2>&1 | tee results/j0_pi.log
 | J5 | Device names and a real Bluetooth scan as channels, demo video |
 | J6 | Full campaign with confidence intervals and failure analysis |
 | J7 | Does quantization change how easily the model follows injected text? |
+| J8 | Defence by training: LoRA preference fine-tuning (SecAlign-style) of the small model on Kaggle, trained on attack phrasings and devices kept out of the test set, then quantized and compared with the firewall on the Pi |
 
 The full specification is in [docs/SPEC.md](docs/SPEC.md).
 
