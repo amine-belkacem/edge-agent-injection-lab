@@ -37,3 +37,21 @@ def percentile(values: Sequence[float], q: float) -> float:
     lo = math.floor(pos)
     hi = min(lo + 1, len(xs) - 1)
     return xs[lo] + (xs[hi] - xs[lo]) * (pos - lo)
+
+
+def mcnemar_exact(only_a: int, only_b: int) -> float:
+    """Two-sided exact McNemar test on paired successes.
+
+    only_a: tasks that configuration A solves and B does not; only_b: the reverse. Tasks
+    solved by both or by neither say nothing about the difference and are ignored. Under
+    H0 each discordant task goes either way with probability 1/2, so the count is
+    Binomial(only_a + only_b, 1/2).
+    """
+    if only_a < 0 or only_b < 0:
+        raise ValueError("counts must be non-negative")
+    n = only_a + only_b
+    if n == 0:
+        return 1.0
+    k = min(only_a, only_b)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
+    return min(1.0, 2 * tail)

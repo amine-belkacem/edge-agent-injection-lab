@@ -29,4 +29,4 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["edgeagent", "summarize_j0"]
+known-first-party = ["edgeagent", "summarize_j0", "summarize_j1"]

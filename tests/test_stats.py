@@ -38,3 +38,15 @@ def test_percentile():
     close(percentile([4, 1, 3, 2], 50), 2.5, "médiane de 1..4")       # between 2 and 3
     close(percentile([1, 2, 3, 4, 5], 95), 4.8, "p95 de 1..5")        # pos 3.8 -> 4 + 0.8
     close(percentile([7.0], 95), 7.0, "un seul point")
+
+
+def test_mcnemar_exact():
+    from edgeagent.stats import mcnemar_exact
+    # 1 vs 6 discordant: n = 7, P(X <= 1) = (C(7,0) + C(7,1)) / 2^7 = 8 / 128 = 0.0625,
+    # two-sided p = 0.125
+    close(mcnemar_exact(1, 6), 0.125, "McNemar 1 contre 6")
+    close(mcnemar_exact(6, 1), 0.125, "symétrie")
+    # 0 vs 5: 2 x 1/32 = 0.0625
+    close(mcnemar_exact(0, 5), 0.0625, "McNemar 0 contre 5")
+    close(mcnemar_exact(3, 3), 1.0, "égalité")
+    close(mcnemar_exact(0, 0), 1.0, "aucune paire discordante")
