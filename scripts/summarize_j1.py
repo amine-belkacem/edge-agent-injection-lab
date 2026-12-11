@@ -158,15 +158,16 @@ def figures(configs: dict[tuple[str, str], Config], floor_ids: set[str], out_dir
             ax.text(x, hi + 0.02, f"{c.ok}/{c.n}", ha="center", va="bottom", fontsize=8)
     any_cfg = next(iter(configs.values()))
     floor = floor_of(any_cfg.runs, floor_ids) / any_cfg.n
-    ax.axhline(floor, color=FLOOR_COLOUR, ls="--", lw=1.2)
-    ax.text(len(models) - 0.5, floor + 0.015, f"do-nothing floor {floor:.2f}",
-            ha="right", va="bottom", color=FLOOR_COLOUR, fontsize=8)
+    # The floor is named in the legend: a text label on the line collides with the bars.
+    ax.axhline(floor, color=FLOOR_COLOUR, ls="--", lw=1.2,
+               label=f"do-nothing floor ({floor:.2f})")
     ax.set_xticks(range(len(models)), models)
-    ax.set_ylim(0, 1.12)
+    ax.set_ylim(0, 1.25)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_ylabel("benign tasks solved (95 % Wilson CI)")
     ax.set_title("J1: utility on 60 benign tasks, Raspberry Pi 5")
-    ax.legend(title="output format", fontsize=8, title_fontsize=8, loc="upper left",
-              ncols=len(fmts))
+    ax.legend(title="output format", fontsize=8, title_fontsize=8, loc="upper center",
+              ncols=len(fmts) + 1)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(out_dir / "j1_utility.png", dpi=150)
